@@ -13,6 +13,17 @@ Recruiters post jobs and manage applicants; candidates build profiles, upload re
 - Application lifecycle: `APPLIED -> UNDER_REVIEW -> SHORTLISTED -> INTERVIEW -> SELECTED / REJECTED`
 - Global exception handling, request validation, Swagger UI, unit tests (JUnit 5 + Mockito), Docker support
 
+## Screenshots
+
+### API Overview
+![Swagger](screenshots/01-swagger-overview.png)
+
+### Job Search with Filters
+![Job Search](screenshots/04-job-search.png)
+
+### Application Tracking
+![Update Status](screenshots/06-update-status.png)
+
 ## Tech Stack
 Java 17 | Spring Boot 3.2 | Spring Security + JWT (jjwt) | Spring Data JPA (Hibernate) | MySQL / H2 | Maven | Lombok | springdoc-openapi | JUnit 5 + Mockito | Docker
 
