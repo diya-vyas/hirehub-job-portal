@@ -1,0 +1,81 @@
+### Register recruiter
+POST http://localhost:8080/api/auth/register
+Content-Type: application/json
+
+{
+  "name": "Rahul HR",
+  "email": "hr@acme.com",
+  "password": "secret123",
+  "role": "RECRUITER",
+  "companyName": "Acme Tech",
+  "companyLocation": "Indore",
+  "companyDescription": "Product company"
+}
+
+### Register candidate
+POST http://localhost:8080/api/auth/register
+Content-Type: application/json
+
+{
+  "name": "Asha",
+  "email": "asha@test.com",
+  "password": "secret123",
+  "role": "CANDIDATE"
+}
+
+### Login (copy the token into the variables below)
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{ "email": "hr@acme.com", "password": "secret123" }
+
+###
+@recruiterToken = PASTE_RECRUITER_TOKEN
+@candidateToken = PASTE_CANDIDATE_TOKEN
+
+### Recruiter posts a job
+POST http://localhost:8080/api/recruiter/jobs
+Authorization: Bearer {{recruiterToken}}
+Content-Type: application/json
+
+{
+  "title": "Java Backend Developer",
+  "description": "Build REST APIs with Spring Boot",
+  "location": "Indore",
+  "salaryMin": 500000,
+  "salaryMax": 900000,
+  "jobType": "FULL_TIME",
+  "skillsRequired": "Java, Spring Boot, MySQL"
+}
+
+### Public job search
+GET http://localhost:8080/api/jobs?keyword=java&location=Indore&page=0&size=10
+
+### Candidate updates profile
+PUT http://localhost:8080/api/candidate/profile
+Authorization: Bearer {{candidateToken}}
+Content-Type: application/json
+
+{ "skills": "Java, Spring", "experienceYears": 1, "education": "B.Tech CSE" }
+
+### Candidate applies (resume must be uploaded first via Swagger UI or curl)
+POST http://localhost:8080/api/jobs/1/apply
+Authorization: Bearer {{candidateToken}}
+Content-Type: application/json
+
+{ "coverLetter": "I would love to join your team." }
+
+### Candidate tracks applications
+GET http://localhost:8080/api/candidate/applications
+Authorization: Bearer {{candidateToken}}
+
+### Recruiter views applicants
+GET http://localhost:8080/api/recruiter/jobs/1/applications
+Authorization: Bearer {{recruiterToken}}
+
+### Recruiter updates status
+PATCH http://localhost:8080/api/recruiter/applications/1/status
+Authorization: Bearer {{recruiterToken}}
+Content-Type: application/json
+
+{ "status": "SHORTLISTED" }
